@@ -54,3 +54,41 @@ O que foi feito: merge de `etapa-0-base` na `main` e branch `etapa-1-fundamentos
 > Etapa 2 do PLANO.md.A Etapa 1 está validada (vou conferir os 12 itens de página no PDF depois). Pode fazer o merge da etapa-1-fundamentos na main (para trazer também a correção do prazo no PLANO.md) e abrir o branch da Etapa 2 a partir dela.Agora vamos implementar o modelo SIR clássico em equações diferenciais, que vai servir de régua de comparação para o autômato:Implemente em src/ o módulo do SIR clássico em proporções (S, I, R), usando scipy.integrate.solve_ivp (sem misturar com o código do autômato ainda).Inclua funções auxiliares para calcular os valores teóricos já anotados em notas/fundamentos.md: $R_0 = \beta/\gamma$, tamanho final $R(\infty)$ (resolvendo a equação implícita numericamente) e pico $I_{\max}$.Crie testes em testes/ validando:conservação de $S + I + R = 1$ ao longo da integração;concordância entre a solução numérica e os valores teóricos de tamanho final e pico;comportamento no limiar (não cresce quando $R_0 \cdot S(0) \le 1$, cresce quando $R_0 \cdot S(0) > 1$).Registre este prompt literalmente em prompts/PROMPTS.md.Não avance para a Etapa 3 (autômato) ainda, não gere figuras finais nem escreva texto do artigo. Ao terminar, me mostre os arquivos criados, o resultado dos testes e o que ficou pronto para eu validar.
 
 O que foi feito: merge (fast-forward) de `etapa-1-fundamentos` na `main` e branch `etapa-2-sir-edo` aberto a partir dela; `src/sir_edo.py` com o SIR em proporções integrado por `solve_ivp` (DOP853), R0, tamanho final R(∞) por `brentq` e pico I_max; `testes/test_sir_edo.py` (34 testes: conservação, numérico x teórico, limiar) e `testes/conftest.py`; todos passando.
+
+## Prompt 6 (17/12/2026)
+
+> Etapa 3 do PLANO.md.
+>
+> A Etapa 2 está validada (os 34 testes e o ajuste de R(∞) − R(0) estão certos). Pode fazer o merge da etapa-2-sir-edo na main e abrir o branch da Etapa 3 a partir dela.
+>
+> Agora vamos implementar o modelo central do trabalho: o autômato celular SIR em grade 2D.
+>
+> Implemente em src/ o módulo do autômato SIR (separado do sir_edo.py), usando:
+>
+> grade 2D com estados S, I e R;
+>
+> vizinhança de Moore (8 vizinhos);
+>
+> atualização síncrona com regras probabilísticas (probabilidade de contágio por vizinho infectado e probabilidade de recuperação);
+>
+> condição de contorno clara (por exemplo, periódica ou fixa — escolha a mais adequada para o estudo e justifique em comentário/retorno);
+>
+> controle de semente (seed) via numpy.random.Generator para reprodutibilidade.
+>
+> O módulo deve devolver as séries temporais de S, I e R e, quando solicitado, a grade final (ou snapshots), porque vamos precisar dela na Etapa 5 (mancha da epidemia).
+>
+> Crie testes em testes/ validando:
+>
+> conservação do total de células S + I + R = N em todo passo;
+>
+> reprodutibilidade exata com a mesma semente;
+>
+> casos limite (sem infectados, p_inf = 0, p_rec = 1, p_inf = 1);
+>
+> irreversibilidade (R nunca diminui e S nunca aumenta).
+>
+> Registre este prompt literalmente em prompts/PROMPTS.md.
+>
+> Não avance para a Etapa 4 (comparação em lote com as EDOs) ainda, não gere figuras finais nem escreva texto do artigo. Ao terminar, me mostre os arquivos criados, o resultado dos testes e as escolhas de implementação para eu validar.
+
+O que foi feito: merge (fast-forward) de `etapa-2-sir-edo` na `main` e branch `etapa-3-ac-sir` aberto a partir dela; `src/ac_sir.py` com o autômato SIR em grade L x L (vizinhança de Moore, atualização síncrona, contágio com probabilidade 1 − (1 − p_inf)^k, recuperação com probabilidade p_rec, contorno fixo por padrão e periódico como opção, semente por `numpy.random.Generator`, séries de S, I e R, grade final e retratos); `testes/test_ac_sir.py` (54 testes); os 88 testes do projeto passando.
