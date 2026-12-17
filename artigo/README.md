@@ -1,11 +1,12 @@
 # Artigo
 
-Esqueleto do artigo (Etapa 7 do `PLANO.md`), só em tópicos. A redação é do Leandro na Etapa 8.
+Artigo em texto corrido (Etapa 8 do `PLANO.md`), escrito a partir da linha de raciocínio do Leandro (Prompt 11 em `prompts/PROMPTS.md`) sobre o esqueleto da Etapa 7.
 
 | Arquivo | O que tem |
 |---|---|
-| `artigo.tex` | Seções na ordem da *Scientific Reports*, cada uma com tópicos, orçamento, o que fecha e o que não antecipa; cada número com a marca `[fonte: arquivo]` e cada página não conferida com `[página a conferir no PDF: item n]` |
+| `artigo.tex` | Seções na ordem da *Scientific Reports*. A origem de cada número fica em comentários `% fonte:` e cada trecho que depende de uma página ainda não conferida leva o comentário `% PÁGINA A CONFERIR: item n` (12 itens de `notas/fundamentos.md`, seção 4). Nada disso aparece no PDF |
 | `referencias.bib` | Schiff (2008), Keeling e Rohani (2008), repositório e registro de prompts |
+| `unsrt-pt.bst` | Cópia do estilo `unsrt` padrão com "e" no lugar de "and" entre os autores |
 
 Compilar (da pasta `artigo/`; as figuras são lidas de `../figuras/`):
 
@@ -13,9 +14,11 @@ Compilar (da pasta `artigo/`; as figuras são lidas de `../figuras/`):
 pdflatex artigo && bibtex artigo && pdflatex artigo && pdflatex artigo
 ```
 
+Antes da entrega (Etapa 9), procurar `PÁGINA A CONFERIR` em `artigo.tex` e resolver os 12 itens.
+
 ## Orçamento
 
-| Seção | Páginas | Palavras |
+| Seção | Páginas | Palavras previstas |
 |---|---|---|
 | Título e resumo | 0,5 | até 200 |
 | Introdução | 0,75 | cerca de 400 |
@@ -24,5 +27,3 @@ pdflatex artigo && bibtex artigo && pdflatex artigo && pdflatex artigo
 | Métodos | 1,0 | cerca de 500 |
 | Disponibilidade de dados, Referências e declarações | 0,75 | |
 | **Total** | **6** | **cerca de 2.200** |
-
-O PDF do esqueleto passa de 6 páginas por causa das caixas, dos avisos e das marcas de fonte, que saem na Etapa 8.

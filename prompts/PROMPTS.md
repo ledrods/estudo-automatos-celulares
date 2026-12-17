@@ -198,3 +198,41 @@ O que foi feito: merge (fast-forward) de `etapa-5-dimensao` na `main` e branch `
 > Não redija o texto corrido do artigo ainda (Etapa 8). Ao terminar, me mostre o resumo do esqueleto e o orçamento por seção para eu validar.
 
 O que foi feito: merge (fast-forward) de `etapa-6-figuras` na `main` e branch `etapa-7-esqueleto` aberto a partir dela; `artigo/artigo.tex` com o esqueleto em tópicos na ordem da *Scientific Reports* (título definido, resumo, Introdução, Resultados com um bloco por figura, Discussão, Métodos, disponibilidade de dados, declarações e Referências), cada seção com orçamento de páginas e palavras, o que fecha e o que não antecipa, cada número com o arquivo de origem e o aviso dos 12 itens de página a conferir; `artigo/referencias.bib` com Schiff, Keeling e Rohani, repositório e registro de prompts; `artigo/README.md` com o orçamento e o comando para compilar; sem texto corrido do artigo.
+
+## Prompt 11 (17/12/2026)
+
+> Etapa 8 do PLANO.md.
+>
+> A Etapa 7 está validada. Pode fazer o merge da etapa-7-esqueleto na main e abrir o branch da Etapa 8 a partir dela. Pode manter a classe article mesmo (não precisa migrar pro template da Springer Nature agora), só cuide pro PDF final fechar no máximo em 6 páginas depois que tirarmos as caixas de aviso e as marcas de [fonte: ...].
+>
+> Agora vamos transformar o esqueleto em texto corrido em artigo/artigo.tex, seguindo essa linha de raciocínio que eu montei aqui pra não ficar um texto solto que começa num lugar e só explica as coisas lá na frente. A ideia é cada seção fechar o seu assunto e puxar o gancho certo pra próxima:
+>
+> Resumo (até 200 palavras): Começo situando o problema em uma frase: o SIR clássico assume mistura total, onde todo mundo encontra todo mundo, e aqui a gente quer ver o que acontece quando o contágio fica preso só aos vizinhos numa grade 2D. Depois falo o que eu fiz (autômato celular SIR com vizinhança de Moore comparado às EDOs via β = 8·p_inf e γ = p_rec, mais a contagem de caixas validada no Sierpinski). Em seguida já jogo os três números principais: o limiar sobe de p_inf = 0,025 (R0 = 1) nas EDOs pra 0,0746 (R0 equivalente ≈ 2,98) no autômato; o Sierpinski valida o método dando D_K = 1,584963; e a dimensão da mancha vai de 1,702 ± 0,047 em 0,07 até 2,000 a partir de 0,3, saturando em p_inf = 0,15. Fecho com uma frase seca sobre o que isso mostra, sem enfeite.
+>
+> Introdução (~400 palavras, sem antecipar resultado nenhum): Abro apresentando o modelo SIR clássico de Keeling e Rohani em proporções S, I e R, deixando claro que ele supõe mistura homogênea. Explico o que é o R0 e o limiar epidêmico (R0·S(0) > 1) e a ideia de tamanho final (S(∞) = S(0)·e^(−R0·R(∞))). Daí faço a ponte pro espaço: na vida real o contato é local, e é aí que entra o autômato celular de Schiff (grade, estados, vizinhança de Moore com 8 vizinhos e regra probabilística síncrona). Em seguida apresento a dimensão de similaridade e a contagem de caixas pra medir a forma irregular da mancha da epidemia, citando o triângulo de Sierpinski (log 3 / log 2 ≈ 1,585, via Regra 90) como o nosso caso de validação. Termino a introdução fechando a pergunta do trabalho: o que muda no limiar e no tamanho da epidemia quando a gente troca mistura total por contato local, e como a forma da mancha varia com p_inf.
+>
+> Resultados (~700 palavras, só relatar os números e apontar as Figuras 1, 2 e 3, sem interpretar):
+>
+> Bloco da Figura 1: começo direto com os parâmetros do lote (L = 101, p_rec = 0,2, 1 infectada no centro, 200 rodadas por p_inf, 21 valores de 0,01 a 0,5). Mostro o limiar das EDOs em 0,025 contra 0,0746 no autômato (R0 equiv. ≈ 2,98, T ≈ 0,287), lembrando que os primeiros surtos grandes aparecem em 0,06 (3/200). Mostro o contraste em p_inf = 0,05 (onde as EDOs já dão 0,797 e o autômato dá 0,003 ± 0,006), perto do limiar em 0,075 (R(∞) de 0,941 contra 0,512 e pico de 0,300 contra 0,0141) e longe dele em 0,3. E fecho esse bloco com o efeito de borda: o contorno periódico sobe o R(∞) dos surtos em +0,198 em 0,075 (0,709 vs. 0,512), mas essa diferença cai pra menos de 0,003 a partir de 0,15.
+>
+> Bloco da Figura 2: apresento os retratos medianos na grade L = 256 em p_inf = 0,075 (rodada 77, D_K = 1,8889, pico em 515, fim em 1057) e em 0,3 (rodada 21, D_K = 2,0000, pico em 145, fim em 230). Junto comparo o tempo até o pico na média dos surtos (L = 101) contra as EDOs (230 vs. 25 passos em 0,075; 58 vs. 5,4 em 0,3), deixando claro na legenda e no texto que os retratos e as curvas vêm de grades de tamanhos diferentes.
+>
+> Bloco da Figura 3: começo pela validação da contagem de caixas — Sierpinski 512×512 deu 1,584963 (erro 2,2e-16, R² = 1), segmento 1,00000 e quadrado 2,00000. Daí vou pra mancha da epidemia: D_K = 1,702 ± 0,047 em 0,07 (17/100 surtos), subindo pra 1,867 ± 0,042 em 0,075, 1,952 ± 0,008 em 0,08 e 1,990 ± 0,001 em 0,1. Destaco a saturação a partir de 0,15 (D_K ≥ 1,9986 com fração atingida ≥ 0,991) e a conferência com a semente 2027, que bateu bem próximo.
+>
+> Discussão (~400 palavras, sem subtítulos): Aqui sim eu interpreto os resultados. Primeiro o deslocamento do limiar de 0,025 pra 0,0746: o contato local atrasa e dificulta a propagação porque a célula infectada esgota os próprios vizinhos rápido, diferente da mistura total. Vale usar o dado de apoio que a gente já tem (8T ≈ 2,30 no limiar observado). Segundo, o efeito de borda: ele pesa mais perto do limiar porque a mancha é irregular e chega na borda com muita área ainda suscetível, e some quando p_inf é alto porque quase tudo já foi atingido antes. Terceiro, a saturação de D_K em p_inf ≥ 0,15: não dá pra achar que a epidemia virou um "plano perfeito" por uma propriedade profunda, é porque ela cobriu 99% da grade. A faixa realmente informativa de D_K fica ali entre 0,07 e 0,1, justamente onde menos rodadas viram surto grande. Fecho com as limitações (grade finita, uma infectada inicial, só vizinhança de Moore, aproximação β = 8·p_inf melhor pra p_inf pequeno, critério de borda pro surto, 7 tamanhos de caixa) e um próximo passo curto (testar grades maiores ou outra vizinhança).
+>
+> Métodos (~500 palavras, com subtítulos): Explico de forma direta e reproduzível tudo que está nos scripts: as equações do SIR e o solve_ivp/brentq, as regras do autômato síncrono com contorno fixo e periódico, a correspondência β = 8·p_inf e γ = p_rec, o lote da Etapa 4 e o critério de surto grande, a contagem de caixas em potências de 2 com a explicação do porquê de usar L = 256 (com 101 as caixas parciais puxavam o quadrado pra 1,935) e a Regra 90 reposicionada pro Sierpinski, mais as sementes (default_rng([2026, r]) e 2027), versões das bibliotecas e os comandos pra refazer tudo.
+>
+> Final e Referências: Deixa as declarações de disponibilidade de dados/código, contribuição do autor, conflito de interesses e o espaço da declaração de IA (que fechamos na Etapa 9). Traduz o "and" nas referências pro português se for fácil no estilo.
+>
+> Regras importantes:
+>
+> Não invente nenhum número além dos que já estão em resultados/ e artigo/artigo.tex do esqueleto.
+>
+> Mantenha os avisos de página a conferir comentados no código .tex (para não aparecer no PDF nem me fazer esquecer dos 12 itens antes da entrega).
+>
+> Registre este prompt literalmente em prompts/PROMPTS.md.
+>
+> Ao terminar, compile o PDF, confira se ficou em no máximo 6 páginas e me diga a contagem de palavras por seção e o que ainda ficou pendente pra Etapa 9.
+
+O que foi feito: merge (fast-forward) de `etapa-7-esqueleto` na `main` e branch `etapa-8-redacao` aberto a partir dela; `artigo/artigo.tex` em texto corrido seguindo a linha de raciocínio do prompt (resumo, Introdução, Resultados em três blocos com as Figuras 1, 2 e 3, Discussão sem subtítulos, Métodos com subtítulos, disponibilidade de dados, espaço da declaração de IA, contribuição do autor e conflito de interesses), só com números de `resultados/` e do esqueleto; caixas de aviso e marcas [fonte: ...] fora do PDF, com a origem de cada número e os 12 itens de página a conferir mantidos como comentários no `.tex`; `artigo/unsrt-pt.bst` (unsrt com "e" no lugar de "and"); `artigo/README.md` atualizado; PDF compilado com 6 páginas, mantendo a classe article.
