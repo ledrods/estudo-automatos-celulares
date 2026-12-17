@@ -138,3 +138,31 @@ O que foi feito: recuperação depois de τ passos trocada por recuperação com
 > Não avance para a Etapa 6 (figuras finais consolidadas) ainda, não escreva texto do artigo. Ao terminar, me mostre os arquivos criados, os valores de D_K obtidos (Sierpinski e epidemia) e o resultado dos testes.
 
 O que foi feito: merge (fast-forward) de `etapa-4-ac-x-edo` na `main` e branch `etapa-5-dimensao` aberto a partir dela; `src/dimensao.py` com a contagem de caixas (matriz binária 2D, caixas de lado ε em potências de 2 a partir do canto, D_K pela inclinação de log N(ε) contra log(1/ε), pontos (ε, N(ε)) e R²) e as figuras de dimensão conhecida (Sierpinski pela Regra 90 reposicionada como triângulo de Pascal módulo 2, segmento e quadrado); `src/dimensao_mancha.py` com a validação e a dimensão da mancha da epidemia (células I ou R na grade final, contorno fixo, só surtos grandes, L = 256); dados em `resultados/etapa5_*` (lote repetido com a mesma semente deu arquivos idênticos; conferência com semente base 2027 em `resultados/etapa5_semente2027_*`); `testes/test_dimensao.py` (49 testes); os 166 testes do projeto passando.
+
+## Prompt 9 (17/12/2026)
+
+> Etapa 6 do PLANO.md.
+>
+> A Etapa 5 está validada (os 166 testes, o uso de L = 256, o reposicionamento da Regra 90 e a nota sobre saturação a partir de p_inf = 0,15 estão certos). Pode fazer o merge da etapa-5-dimensao na main e abrir o branch da Etapa 6 a partir dela.
+>
+> Agora vamos consolidar as saídas e gerar as figuras finais do artigo (até 4 figuras, e um script que refaz tudo de forma reprodutível):
+>
+> Crie um script em src/ (por exemplo, gerar_figuras.py) que leia apenas os dados já salvos em resultados/ das Etapas 4 e 5 (sem precisar rodar os lotes de novo, a menos que seja um retrato ilustrativo único com semente fixa) e salve as figuras finais em figuras/.
+>
+> Proponha e gere até 4 figuras enxutas e legíveis para o limite de 6 páginas da Scientific Reports, cobrindo:
+>
+> a comparação das curvas / tamanho final R(∞) e pico I_max entre o autômato SIR e o SIR de equações em função de p_inf / R0 (com marcação do limiar e efeito de borda);
+>
+> exemplos visuais da mancha da epidemia (perto do limiar × p_inf alto) e/ou curvas temporais representativas;
+>
+> a validação da contagem de caixas (Sierpinski em log–log com a inclinação ≈ 1,585) e a dimensão D_K da mancha em função de p_inf (deixando visível a faixa de saturação).
+>
+> Use resolução adequada para publicação (ex.: 300 dpi em PNG e/ou PDF vetorial), rótulos claros em português (mesmo padrão do artigo) e estilo consistente.
+>
+> Registre em resultados/ (ou em um índice simples) de qual arquivo e script saiu cada figura e confirme que o script roda do zero sem erro.
+>
+> Registre este prompt literalmente em prompts/PROMPTS.md.
+>
+> Não avance para a Etapa 7 (esqueleto do artigo) ainda e não escreva texto do artigo. Ao terminar, me mostre quais figuras foram geradas, o que cada uma mostra e o comando para refazê-las.
+
+O que foi feito: merge (fast-forward) de `etapa-5-dimensao` na `main` e branch `etapa-6-figuras` aberto a partir dela; `src/gerar_figuras.py`, que lê só os dados salvos das Etapas 4 e 5 e grava três figuras em `figuras/` (PNG 300 dpi e PDF vetorial): autômato x equações por p_inf e R0 com limiares e efeito de borda, retratos da grade e curvas I(t) e R(t), e validação da contagem de caixas com D_K da mancha por p_inf; a única simulação é refazer duas rodadas da Etapa 5 com a mesma semente para os retratos, conferidas contra o CSV; índice das figuras em `resultados/figuras_indice.md`; `testes/test_gerar_figuras.py` (6 testes); os 172 testes do projeto passando.
