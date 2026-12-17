@@ -1,0 +1,285 @@
+{
+  "parametros": {
+    "L": 256,
+    "N": 65536,
+    "p_rec": 0.2,
+    "n_iniciais": 1,
+    "posicoes_iniciais": [
+      [
+        128,
+        128
+      ]
+    ],
+    "repeticoes": 100,
+    "semente_base": 2027,
+    "passos_max": 5000,
+    "p_inf": [
+      0.065,
+      0.07,
+      0.075,
+      0.08,
+      0.085,
+      0.09,
+      0.1,
+      0.12,
+      0.15,
+      0.2,
+      0.3,
+      0.5
+    ],
+    "contorno": "fixo",
+    "vizinhanca": "Moore (8)",
+    "eps": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ]
+  },
+  "criterios": {
+    "mancha": "células com estado I ou R na grade final (grade != S), contorno fixo",
+    "rodadas_medidas": "só surtos grandes: a mancha chega à borda da grade (critério da Etapa 4)",
+    "caixas": "potências de 2 de 1 até L/4, grade L x L inteira, caixas a partir do canto (0, 0)",
+    "ajuste": "mínimos quadrados de log N(eps) contra log(1/eps); D é a inclinação",
+    "D_sem_eps1": "mesmo ajuste sem a caixa de lado 1 (eps de 2 a L/4)",
+    "sementes": "rodada r: numpy.random.default_rng([semente_base, r]), igual para todos os p_inf"
+  },
+  "limiar_p_inf_este_L": 0.07469696969696969,
+  "validacao": [
+    {
+      "caso": "sierpinski",
+      "construcao": "Regra 90 por 512 passos, reposicionada (Pascal mod 2)",
+      "lado": "512x512",
+      "D_exato": 1.5849625007211563,
+      "D": 1.5849625007211565,
+      "erro": 2.220446049250313e-16,
+      "erro_relativo": 1.4009454786722162e-16,
+      "R2": 1.0,
+      "celulas": 19683,
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "N": [
+        19683,
+        6561,
+        2187,
+        729,
+        243,
+        81,
+        27,
+        9
+      ]
+    },
+    {
+      "caso": "regra_90_crua",
+      "construcao": "Regra 90 por 512 passos, sem reposicionar, eps desde 1",
+      "lado": "512x1023",
+      "D_exato": 1.5849625007211563,
+      "D": 1.5016291673878235,
+      "erro": -0.08333333333333282,
+      "erro_relativo": -0.05257747946428779,
+      "R2": 0.993878254068841,
+      "celulas": 19683,
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "N": [
+        19683,
+        13122,
+        4374,
+        1458,
+        486,
+        162,
+        54,
+        18
+      ]
+    },
+    {
+      "caso": "regra_90_crua_sem_eps1",
+      "construcao": "Regra 90 por 512 passos, sem reposicionar, eps desde 2",
+      "lado": "512x1023",
+      "D_exato": 1.5849625007211563,
+      "D": 1.584962500721155,
+      "erro": -1.3322676295501878e-15,
+      "erro_relativo": -8.405672872033297e-16,
+      "R2": 1.0,
+      "celulas": 19683,
+      "eps": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "N": [
+        13122,
+        4374,
+        1458,
+        486,
+        162,
+        54,
+        18
+      ]
+    },
+    {
+      "caso": "segmento_horizontal",
+      "construcao": "linha do meio de uma matriz 256 x 256",
+      "lado": "256x256",
+      "D_exato": 1.0,
+      "D": 1.0000000000000004,
+      "erro": 4.440892098500626e-16,
+      "erro_relativo": 4.440892098500626e-16,
+      "R2": 1.0,
+      "celulas": 256,
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "N": [
+        256,
+        128,
+        64,
+        32,
+        16,
+        8,
+        4
+      ]
+    },
+    {
+      "caso": "segmento_diagonal",
+      "construcao": "diagonal de uma matriz 256 x 256",
+      "lado": "256x256",
+      "D_exato": 1.0,
+      "D": 1.0000000000000004,
+      "erro": 4.440892098500626e-16,
+      "erro_relativo": 4.440892098500626e-16,
+      "R2": 1.0,
+      "celulas": 256,
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "N": [
+        256,
+        128,
+        64,
+        32,
+        16,
+        8,
+        4
+      ]
+    },
+    {
+      "caso": "quadrado",
+      "construcao": "matriz 256 x 256 cheia",
+      "lado": "256x256",
+      "D_exato": 2.0,
+      "D": 2.000000000000001,
+      "erro": 8.881784197001252e-16,
+      "erro_relativo": 4.440892098500626e-16,
+      "R2": 1.0,
+      "celulas": 65536,
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "N": [
+        65536,
+        16384,
+        4096,
+        1024,
+        256,
+        64,
+        16
+      ]
+    },
+    {
+      "caso": "segmento_horizontal_L101",
+      "construcao": "linha do meio de uma matriz 101 x 101 (caixas parciais)",
+      "lado": "101x101",
+      "D_exato": 1.0,
+      "D": 0.9673698745218775,
+      "erro": -0.032630125478122496,
+      "erro_relativo": -0.032630125478122496,
+      "R2": 0.9996706952978723,
+      "celulas": 101,
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "N": [
+        101,
+        51,
+        26,
+        13,
+        7
+      ]
+    },
+    {
+      "caso": "quadrado_L101",
+      "construcao": "matriz 101 x 101 cheia (caixas parciais)",
+      "lado": "101x101",
+      "D_exato": 2.0,
+      "D": 1.934739749043755,
+      "erro": -0.06526025095624499,
+      "erro_relativo": -0.032630125478122496,
+      "R2": 0.9996706952978723,
+      "celulas": 10201,
+      "eps": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "N": [
+        10201,
+        2601,
+        676,
+        169,
+        49
+      ]
+    }
+  ],
+  "versoes": {
+    "python": "3.13.18",
+    "numpy": "2.5.5"
+  }
+}

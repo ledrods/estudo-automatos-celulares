@@ -116,3 +116,25 @@ O que foi feito: merge (fast-forward) de `etapa-2-sir-edo` na `main` e branch `e
 > Não avance para a Etapa 5 (dimensão de similaridade) ainda, não gere figuras finais nem escreva texto do artigo. Ao terminar, me mostre os arquivos criados, os principais números encontrados em resultados/ e o resultado dos testes.
 
 O que foi feito: recuperação depois de τ passos trocada por recuperação com probabilidade p_rec no `PLANO.md` e em `notas/fundamentos.md` (tempo infectado geométrico com média 1/p_rec, paralelo de 1/γ); merge (fast-forward) de `etapa-3-ac-sir` na `main` e branch `etapa-4-ac-x-edo` aberto a partir dela; `src/comparacao_lote.py` com a comparação em lote autômato x EDO (β = 8·p_inf, γ = p_rec, R0 = 8·p_inf/p_rec, S(0) e I(0) iguais às proporções iniciais do autômato, contorno fixo e periódico, sementes por rodada); dados em `resultados/etapa4_*`; `testes/test_comparacao_lote.py` (29 testes); os 117 testes do projeto passando.
+
+## Prompt 8 (17/12/2026)
+
+> Etapa 5 do PLANO.md.
+>
+> A Etapa 4 está validada (os números, os 117 testes e o uso de --n-iniciais como infectadas iniciais estão certos). Pode fazer o merge da etapa-4-ac-x-edo na main e abrir o branch da Etapa 5 a partir dela.
+>
+> Agora vamos implementar a dimensão de similaridade por contagem de caixas (Schiff, cap. 1, seção 1.5.1), validar no triângulo de Sierpinski e aplicar à mancha da epidemia:
+>
+> Implemente em src/ o módulo de contagem de caixas (recebendo uma matriz binária 2D, variando o tamanho da caixa ε e estimando a dimensão D_K pela inclinação da reta em log–log, retornando também os pontos (ε, N(ε)) e o ajuste/R²).
+>
+> Valide o método no triângulo de Sierpinski (pode gerar pela Regra 90 ou construção recursiva — escolha a mais limpa e documente), conferindo a aproximação de log(3)/log(2) ≈ 1,585, além dos casos simples (segmento D ≈ 1 e quadrado cheio D ≈ 2).
+>
+> Aplique à mancha da epidemia do ac_sir.py (células atingidas: R ou I + R em contorno fixo), salvando os resultados em resultados/ — por exemplo, comparando a dimensão perto do limiar (onde a mancha é mais irregular/ramificada) com p_inf mais alto (onde ela fica compacta).
+>
+> Adicione testes em testes/ validando os casos conhecidos (linha, quadrado e Sierpinski dentro de uma tolerância razoável) e a reprodutibilidade.
+>
+> Registre este prompt literalmente em prompts/PROMPTS.md.
+>
+> Não avance para a Etapa 6 (figuras finais consolidadas) ainda, não escreva texto do artigo. Ao terminar, me mostre os arquivos criados, os valores de D_K obtidos (Sierpinski e epidemia) e o resultado dos testes.
+
+O que foi feito: merge (fast-forward) de `etapa-4-ac-x-edo` na `main` e branch `etapa-5-dimensao` aberto a partir dela; `src/dimensao.py` com a contagem de caixas (matriz binária 2D, caixas de lado ε em potências de 2 a partir do canto, D_K pela inclinação de log N(ε) contra log(1/ε), pontos (ε, N(ε)) e R²) e as figuras de dimensão conhecida (Sierpinski pela Regra 90 reposicionada como triângulo de Pascal módulo 2, segmento e quadrado); `src/dimensao_mancha.py` com a validação e a dimensão da mancha da epidemia (células I ou R na grade final, contorno fixo, só surtos grandes, L = 256); dados em `resultados/etapa5_*` (lote repetido com a mesma semente deu arquivos idênticos; conferência com semente base 2027 em `resultados/etapa5_semente2027_*`); `testes/test_dimensao.py` (49 testes); os 166 testes do projeto passando.

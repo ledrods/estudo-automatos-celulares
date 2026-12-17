@@ -1,0 +1,9 @@
+caso,construcao,lado,D_exato,D,erro,erro_relativo,R2,celulas
+sierpinski,"Regra 90 por 512 passos, reposicionada (Pascal mod 2)",512x512,1.584962501,1.584962501,2.220446049e-16,1.400945479e-16,1,19683
+regra_90_crua,"Regra 90 por 512 passos, sem reposicionar, eps desde 1",512x1023,1.584962501,1.501629167,-0.08333333333,-0.05257747946,0.9938782541,19683
+regra_90_crua_sem_eps1,"Regra 90 por 512 passos, sem reposicionar, eps desde 2",512x1023,1.584962501,1.584962501,-1.33226763e-15,-8.405672872e-16,1,19683
+segmento_horizontal,linha do meio de uma matriz 256 x 256,256x256,1,1,4.440892099e-16,4.440892099e-16,1,256
+segmento_diagonal,diagonal de uma matriz 256 x 256,256x256,1,1,4.440892099e-16,4.440892099e-16,1,256
+quadrado,matriz 256 x 256 cheia,256x256,2,2,8.881784197e-16,4.440892099e-16,1,65536
+segmento_horizontal_L101,linha do meio de uma matriz 101 x 101 (caixas parciais),101x101,1,0.9673698745,-0.03263012548,-0.03263012548,0.9996706953,101
+quadrado_L101,matriz 101 x 101 cheia (caixas parciais),101x101,2,1.934739749,-0.06526025096,-0.03263012548,0.9996706953,10201
