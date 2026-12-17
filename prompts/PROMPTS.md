@@ -92,3 +92,27 @@ O que foi feito: merge (fast-forward) de `etapa-1-fundamentos` na `main` e branc
 > Não avance para a Etapa 4 (comparação em lote com as EDOs) ainda, não gere figuras finais nem escreva texto do artigo. Ao terminar, me mostre os arquivos criados, o resultado dos testes e as escolhas de implementação para eu validar.
 
 O que foi feito: merge (fast-forward) de `etapa-2-sir-edo` na `main` e branch `etapa-3-ac-sir` aberto a partir dela; `src/ac_sir.py` com o autômato SIR em grade L x L (vizinhança de Moore, atualização síncrona, contágio com probabilidade 1 − (1 − p_inf)^k, recuperação com probabilidade p_rec, contorno fixo por padrão e periódico como opção, semente por `numpy.random.Generator`, séries de S, I e R, grade final e retratos); `testes/test_ac_sir.py` (54 testes); os 88 testes do projeto passando.
+
+## Prompt 7 (17/12/2026)
+
+> Etapa 4 do PLANO.md.
+>
+> A Etapa 3 está validada: pode trocar τ por p_rec no PLANO.md e em notas/fundamentos.md (fazendo o paralelo com γ do SIR de equações), fazer o merge da etapa-3-ac-sir na main e abrir o branch da Etapa 4 a partir dela.
+>
+> Agora vamos rodar a comparação em lote entre o autômato SIR e o SIR de equações, para ver o que o contato só entre vizinhos muda:
+>
+> Crie um script em src/ que rode múltiplas repetições do autômato variando a probabilidade de contágio p_inf (mantendo p_rec fixo, tamanho de grade e número de sementes explícitos) e compare com a solução equivalente do sir_edo.py.
+>
+> Deixe explícita no código e nas saídas a correspondência de parâmetros usada entre o autômato e as EDOs (ex.: β ≈ 8·p_inf, γ = p_rec, e o R0 equivalente) e o cuidado com a condição inicial (S(0), I(0)).
+>
+> Salve os dados consolidados em resultados/ (média e dispersão do tamanho final R(∞), pico I_max e curva em função de p_inf / R0, além do limiar epidêmico observado). Se fizer sentido, inclua uma comparação rápida entre contorno fixo e periódico para medir o efeito de borda.
+>
+> Adicione testes leves em testes/ para garantir que o agregador/conversão de parâmetros está certo e reprodutível com as sementes.
+>
+> pode trocar τ por p_rec
+>
+> Registre este prompt literalmente em prompts/PROMPTS.md.
+>
+> Não avance para a Etapa 5 (dimensão de similaridade) ainda, não gere figuras finais nem escreva texto do artigo. Ao terminar, me mostre os arquivos criados, os principais números encontrados em resultados/ e o resultado dos testes.
+
+O que foi feito: recuperação depois de τ passos trocada por recuperação com probabilidade p_rec no `PLANO.md` e em `notas/fundamentos.md` (tempo infectado geométrico com média 1/p_rec, paralelo de 1/γ); merge (fast-forward) de `etapa-3-ac-sir` na `main` e branch `etapa-4-ac-x-edo` aberto a partir dela; `src/comparacao_lote.py` com a comparação em lote autômato x EDO (β = 8·p_inf, γ = p_rec, R0 = 8·p_inf/p_rec, S(0) e I(0) iguais às proporções iniciais do autômato, contorno fixo e periódico, sementes por rodada); dados em `resultados/etapa4_*`; `testes/test_comparacao_lote.py` (29 testes); os 117 testes do projeto passando.

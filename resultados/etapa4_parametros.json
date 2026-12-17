@@ -1,0 +1,228 @@
+{
+  "parametros": {
+    "L": 101,
+    "N": 10201,
+    "p_rec": 0.2,
+    "n_iniciais": 1,
+    "repeticoes": 200,
+    "semente_base": 2026,
+    "passos_max": 5000,
+    "p_inf": [
+      0.01,
+      0.02,
+      0.025,
+      0.03,
+      0.04,
+      0.05,
+      0.055,
+      0.06,
+      0.065,
+      0.07,
+      0.075,
+      0.08,
+      0.09,
+      0.1,
+      0.12,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "contornos": [
+      "fixo",
+      "periodico"
+    ],
+    "vizinhanca": "Moore (8)",
+    "nivel_limiar": 0.5,
+    "posicoes_iniciais": [
+      [
+        50,
+        50
+      ]
+    ]
+  },
+  "correspondencia": {
+    "unidade_de_tempo": "1 passo do autômato = 1 unidade de tempo das EDOs",
+    "beta": "8 * p_inf (8 vizinhos de Moore; 1 - (1 - p_inf)^k ~ k p_inf com p_inf pequeno)",
+    "gamma": "p_rec (tempo infectado geométrico, média 1/p_rec, como 1/gamma)",
+    "R0_equivalente": "beta / gamma = 8 * p_inf / p_rec",
+    "S0": "(N - n_iniciais) / N, com N = L * L",
+    "I0": "n_iniciais / N",
+    "R0_inicial": "0",
+    "transmissibilidade_T": "p_inf / (1 - (1 - p_inf) * (1 - p_rec))",
+    "R0_vizinhanca": "8 * T (vizinhos contagiados numa vizinhança toda suscetível)",
+    "surto_grande": "a mancha chega à borda da grade (linha ou coluna 0 ou L - 1)",
+    "limiar_observado": "p_inf em que a fração de surtos grandes cruza 1/2 (interpolação linear)",
+    "limiar_edo": "R0 equivalente * S(0) = 1, ou seja p_inf = p_rec / (8 * S(0))"
+  },
+  "limiares": {
+    "edo_p_inf": 0.02500245098039216,
+    "edo_R0_equivalente": 1.0000980392156862,
+    "fixo": {
+      "p_inf": 0.07455882352941176,
+      "R0_equivalente": 2.98235294117647,
+      "transmissibilidade_T": 0.2871545083824196
+    },
+    "periodico": {
+      "p_inf": 0.07455882352941176,
+      "R0_equivalente": 2.98235294117647,
+      "transmissibilidade_T": 0.2871545083824196
+    }
+  },
+  "efeito_de_borda_periodico_menos_fixo": [
+    {
+      "p_inf": 0.01,
+      "dif_R_final_media": 0.0,
+      "dif_R_final_surtos": null,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.02,
+      "dif_R_final_media": 0.0,
+      "dif_R_final_surtos": null,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.025,
+      "dif_R_final_media": 0.0,
+      "dif_R_final_surtos": null,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.03,
+      "dif_R_final_media": 0.0,
+      "dif_R_final_surtos": null,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.04,
+      "dif_R_final_media": 0.0,
+      "dif_R_final_surtos": null,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.05,
+      "dif_R_final_media": 0.0,
+      "dif_R_final_surtos": null,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.055,
+      "dif_R_final_media": 0.0,
+      "dif_R_final_surtos": null,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.06,
+      "dif_R_final_media": 9.312812469365779e-05,
+      "dif_R_final_surtos": 0.006208541646243834,
+      "dif_I_max_media": 0.0,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.065,
+      "dif_R_final_media": 0.005565630820507789,
+      "dif_R_final_surtos": 0.05300600781435996,
+      "dif_I_max_media": 5.048524654445658e-05,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.07,
+      "dif_R_final_media": 0.05159347122831094,
+      "dif_R_final_surtos": 0.14954629341539405,
+      "dif_I_max_media": 0.00047250269581413555,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.075,
+      "dif_R_final_media": 0.10177335555337719,
+      "dif_R_final_surtos": 0.19761816612306238,
+      "dif_I_max_media": 0.0019846093520243116,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.08,
+      "dif_R_final_media": 0.06589991177335558,
+      "dif_R_final_surtos": 0.10377938861945757,
+      "dif_I_max_media": 0.002530634251543963,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.09,
+      "dif_R_final_media": 0.020357317910008943,
+      "dif_R_final_surtos": 0.02750988906757934,
+      "dif_I_max_media": 0.0029761788059994125,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.1,
+      "dif_R_final_media": 0.011258209979413847,
+      "dif_R_final_surtos": 0.014716614352175195,
+      "dif_I_max_media": 0.0023973139888246245,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.12,
+      "dif_R_final_media": 0.005614155474953586,
+      "dif_R_final_surtos": 0.0067235394909622714,
+      "dif_I_max_media": 0.002238506028820697,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.15,
+      "dif_R_final_media": 0.0024571120478386055,
+      "dif_R_final_surtos": 0.002730124497598241,
+      "dif_I_max_media": 0.0026115086756200445,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.2,
+      "dif_R_final_media": 0.0009200078423684532,
+      "dif_R_final_surtos": 0.0009684293077563133,
+      "dif_I_max_media": 0.002495833741790035,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.25,
+      "dif_R_final_media": 0.00035633761395925667,
+      "dif_R_final_surtos": 0.00036547447585566495,
+      "dif_I_max_media": 0.002460543084011363,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.3,
+      "dif_R_final_media": 0.00017988432506643726,
+      "dif_R_final_surtos": 0.00018449674365772495,
+      "dif_I_max_media": 0.0021473384962258646,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.4,
+      "dif_R_final_media": 3.627095382796597e-05,
+      "dif_R_final_surtos": 3.6453219927623515e-05,
+      "dif_I_max_media": 0.001345946475835691,
+      "dif_prob_surto": 0.0
+    },
+    {
+      "p_inf": 0.5,
+      "dif_R_final_media": 5.391628271844695e-06,
+      "dif_R_final_surtos": 5.391628271844695e-06,
+      "dif_I_max_media": 0.0003744730908734617,
+      "dif_prob_surto": 0.0
+    }
+  ],
+  "versoes": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}
