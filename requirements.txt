@@ -1,0 +1,5 @@
+# Dependências essenciais do projeto (Python 3.13)
+numpy==2.5.5        # grade do autômato e contagem de caixas
+scipy==1.18.1       # SIR de equações (integração das EDOs)
+matplotlib==3.11.2  # figuras e retratos da grade
+pytest==9.2.0       # testes das regras do modelo
