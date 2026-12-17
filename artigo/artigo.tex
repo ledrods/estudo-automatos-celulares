@@ -1,0 +1,319 @@
+% =====================================================================
+% ESQUELETO DO ARTIGO (Etapa 7 do PLANO.md)
+%
+% Só tópicos. A redação é do Leandro (Etapa 8): cada lista de tópicos
+% abaixo vira texto corrido escrito por ele, e as caixas de orçamento,
+% as marcações [fonte: ...] e os avisos saem do PDF final.
+%
+% Ordem da Scientific Reports: título (até 20 palavras), resumo (até
+% 200 palavras, sem citações nem figuras), Introdução, Resultados (com
+% subtítulos), Discussão (sem subtítulos), Métodos, declaração de
+% disponibilidade de dados, Referências e demais declarações.
+%
+% Orçamento: máximo de 6 páginas e cerca de 2.200 palavras (PLANO.md, seção 4).
+%
+% Para compilar: da pasta artigo/, pdflatex artigo && bibtex artigo &&
+% pdflatex artigo && pdflatex artigo. As figuras são lidas de ../figuras/.
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figuras/}}
+\setlist[itemize]{topsep=2pt,itemsep=1pt}
+
+% ---------------------------------------------------------------------
+% Marcações do esqueleto (apagar na Etapa 8)
+% ---------------------------------------------------------------------
+% Origem de um número ou referência: arquivo do repositório.
+\newcommand{\fonte}[1]{{\footnotesize\textcolor{gray}{[fonte: \texttt{#1}]}}}
+\setlength{\emergencystretch}{3em}
+% Página ainda não conferida no PDF: número do item em notas/fundamentos.md, seção 4.
+\newcommand{\aconferir}[1]{{\footnotesize\textcolor{red}{[página a conferir no PDF: item #1]}}}
+% Caixa de orçamento de cada seção.
+\newcommand{\orcamento}[3]{%
+  \par\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+  \textbf{Orçamento:} #1 página(s), #2.\quad \textbf{Fecha:} #3}}\par\medskip}
+\newcommand{\naoantecipa}[1]{\par\noindent{\small\textbf{Não antecipa:} #1}\par\medskip}
+
+% ---------------------------------------------------------------------
+\title{Limiar epidêmico e dimensão por contagem de caixas em um autômato
+celular SIR comparado ao modelo clássico em EDOs}
+% 19 palavras (limite da revista: 20).
+\author{Leandro Cesar\\
+\small Universidade Federal Rural de Pernambuco (UFRPE), Recife, Pernambuco\\
+\small [e-mail de contato]}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------
+% AVISO: 12 ITENS DE PÁGINA AINDA A CONFERIR
+% ---------------------------------------------------------------------
+\noindent\fcolorbox{red}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Aviso (apagar quando os 12 itens estiverem conferidos):} 12 páginas de
+Schiff e de Keeling e Rohani ainda estão ``a conferir'' no PDF
+\fonte{notas/fundamentos.md, seção 4}. Nenhuma página entra no texto antes
+da conferência. Cada tópico que depende de um desses itens leva a marca
+\aconferir{n}, com o número do item na lista:
+1 autômato de von Neumann (Schiff 1.1);
+2 definição formal de autômato celular (Schiff 3.1);
+3 vizinhanças de Moore e de von Neumann;
+4 autômato probabilístico;
+5 fórmula da dimensão de similaridade (Schiff 1.5);
+6 Sierpinski com $\log 3/\log 2$ (Schiff 1.5);
+7 dimensão de Kolmogorov, contagem de caixas (Schiff 1.5.1);
+8 Regra 90 e triângulo de Pascal módulo 2 (Schiff 3.5 ou 3.6);
+9 equações do SIR (Keeling e Rohani, cap.~2);
+10 $R_0=\beta/\gamma$ e limiar;
+11 relação do tamanho final;
+12 fórmula do pico (pode não estar no livro).}}
+
+\bigskip
+
+% =====================================================================
+\section*{Resumo}
+\orcamento{0,5}{até 200 palavras, um parágrafo, sem citações nem figuras}{o trabalho inteiro em um parágrafo}
+
+\begin{itemize}
+  \item Contexto em uma frase: o SIR clássico supõe mistura total; aqui o contágio é só entre vizinhos numa grade.
+  \item O que foi feito: autômato celular SIR (grade $L\times L$, vizinhança de Moore) comparado ao SIR em EDOs com $\beta = 8\,p_{\mathrm{inf}}$ e $\gamma = p_{\mathrm{rec}}$; dimensão da mancha por contagem de caixas, validada no triângulo de Sierpinski.
+  \item Resultado 1: limiar das EDOs em $p_{\mathrm{inf}} = 0{,}025$ ($R_0 = 1$) contra limiar observado do autômato em $p_{\mathrm{inf}} \approx 0{,}0746$ ($R_0$ equivalente $\approx 2{,}98$).
+        \fonte{resultados/etapa4\_resumo.md, tabela Limiar}
+  \item Resultado 2: validação no Sierpinski, $D_K = 1{,}584963$ (exato: $1{,}5849625$).
+        \fonte{resultados/etapa5\_resumo.md, tabela de validação}
+  \item Resultado 3: $D_K$ da mancha vai de $1{,}702 \pm 0{,}047$ em $p_{\mathrm{inf}} = 0{,}07$ a $2{,}000$ em $p_{\mathrm{inf}} \geq 0{,}3$, com saturação a partir de $p_{\mathrm{inf}} = 0{,}15$.
+        \fonte{resultados/etapa5\_resumo.md, tabela Dimensão da mancha}
+  \item Fecho em uma frase sobre o que isso indica (sem adjetivos de enfeite e com a certeza do tamanho da evidência).
+\end{itemize}
+
+% =====================================================================
+\section*{Introdução}
+\orcamento{0,75}{cerca de 400 palavras}{o problema e a pergunta}
+\naoantecipa{nenhum número de resultado, nenhuma figura, nenhum limiar observado ou valor de $D_K$ da mancha.}
+
+\begin{itemize}
+  \item \textbf{SIR clássico e mistura total.} Equações do SIR em proporções $S$, $I$, $R$, sem nascimentos nem mortes, supondo que todos se encontram com todos \cite{keeling2008}.
+        \fonte{notas/fundamentos.md, seção 3.2} \aconferir{9}
+  \item \textbf{$R_0$ e limiar.} $R_0$ em palavras (casos secundários de um infectado típico numa população toda suscetível) \cite{keeling2008}, com página já conferida na amostra (cap.~1, p.~5); a forma $R_0=\beta/\gamma$ e o limiar $R_0\,S(0)>1$ do cap.~2.
+        \fonte{notas/fundamentos.md, seções 3.4 e 3.7} \aconferir{10}
+  \item \textbf{Tamanho final.} A epidemia do SIR clássico nunca atinge todo mundo: $S(\infty)=S(0)\,e^{-R_0 R(\infty)}$ \cite{keeling2008}.
+        \fonte{notas/fundamentos.md, seção 3.5} \aconferir{11}
+  \item \textbf{Autômato celular.} Grade, estados, vizinhança e regra de transição com atualização simultânea \cite{schiff2008}; vizinhança de Moore com 8 vizinhos; regra com sorteio como variante probabilística.
+        \fonte{notas/fundamentos.md, seções 1.1 e 1.2} \aconferir{2} \aconferir{3} \aconferir{4}
+  \item \textbf{O que muda com o espaço.} Trocar a mistura total por contato só com vizinhos: a pergunta é o que isso muda no limiar e no tamanho da epidemia.
+        \fonte{PLANO.md, seção 2, passos 1 a 3}
+  \item \textbf{Dimensão de similaridade e contagem de caixas.} $D=\log N/\log(1/r)$ para figuras autossimilares; $D_K$ pela inclinação de $\log N(\varepsilon)$ contra $\log(1/\varepsilon)$ para figuras irregulares como a mancha \cite{schiff2008}.
+        \fonte{notas/fundamentos.md, seções 2.1 e 2.3} \aconferir{5} \aconferir{7}
+  \item \textbf{Caso de valor conhecido.} Triângulo de Sierpinski, $D=\log 3/\log 2\approx 1{,}585$, gerado pela Regra 90 a partir de uma célula \cite{schiff2008}.
+        \fonte{notas/fundamentos.md, seção 2.2} \aconferir{6} \aconferir{8}
+  \item \textbf{Pergunta e o que o trabalho faz} (último parágrafo, sem resultado): comparar o autômato com as EDOs em função de $p_{\mathrm{inf}}$ e medir a forma da mancha por $D_K$, depois de validar a medida no Sierpinski.
+        \fonte{PLANO.md, seção 2, passos 4 e 5}
+\end{itemize}
+
+% =====================================================================
+\section*{Resultados}
+\orcamento{2,25}{cerca de 700 palavras mais as Figuras 1, 2 e 3}{o que os números mostram, um bloco por figura}
+\naoantecipa{interpretação (por que o limiar se desloca, por que a borda pesa, o que a saturação significa). Só relatar o número e apontar a figura.}
+
+\subsection*{Autômato contra EDOs: tamanho final, pico e limiar (Figura 1)}
+Parâmetros do bloco: $L=101$, $p_{\mathrm{rec}}=0{,}2$, 1 infectada no centro, 200 rodadas por $p_{\mathrm{inf}}$, 21 valores de $p_{\mathrm{inf}}$ de 0,01 a 0,5. \fonte{resultados/etapa4\_parametros.json, chave parametros}
+\begin{itemize}
+  \item Limiar das EDOs: $p_{\mathrm{inf}}=0{,}025$ ($R_0$ equivalente $=1{,}0001$, por causa de $S(0)=(N-1)/N$).
+        \fonte{resultados/etapa4\_resumo.md, tabela Limiar}
+  \item Limiar observado do autômato (probabilidade de surto grande cruza $1/2$): $p_{\mathrm{inf}}\approx 0{,}0746$, $R_0$ equivalente $\approx 2{,}98$, transmissibilidade $T\approx 0{,}287$; igual nos contornos fixo e periódico.
+        \fonte{resultados/etapa4\_resumo.md, tabela Limiar}
+  \item Primeiros surtos grandes em $p_{\mathrm{inf}}=0{,}06$ (3 em 200, probabilidade 0,015); nenhum de 0,01 a 0,055.
+        \fonte{resultados/etapa4\_resumo.csv, colunas n\_surtos e prob\_surto}
+  \item Faixa entre os limiares: em $p_{\mathrm{inf}}=0{,}05$ ($R_0$ equivalente 2) as EDOs dão $R(\infty)=0{,}797$ e o autômato $0{,}003\pm0{,}006$, sem surtos grandes.
+        \fonte{resultados/etapa4\_resumo.md, tabela fixo}
+  \item Perto do limiar, $p_{\mathrm{inf}}=0{,}075$: $R(\infty)$ das EDOs 0,941 contra 0,512 nos surtos do autômato (fixo); $I_{\max}$ 0,300 contra 0,0141.
+        \fonte{resultados/etapa4\_resumo.md, tabela fixo}
+  \item Longe do limiar, $p_{\mathrm{inf}}=0{,}3$: $R(\infty)$ 1,000 contra 0,9997; $I_{\max}$ 0,710 contra 0,127.
+        \fonte{resultados/etapa4\_resumo.md, tabela fixo}
+  \item Efeito de borda: diferença periódico menos fixo em $R(\infty)$ dos surtos é maior perto do limiar ($+0{,}198$ em 0,075: 0,709 contra 0,512) e cai para menos de 0,003 em $p_{\mathrm{inf}}\geq 0{,}15$; a probabilidade de surto é a mesma nos dois contornos.
+        \fonte{resultados/etapa4\_resumo.md, tabela Contorno periódico menos fixo}
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figura1_ac_x_edo.pdf}
+  \caption{Legenda em tópicos (até 350 palavras na versão final):
+  $R(\infty)$, $I_{\max}$ e probabilidade de surto grande por $p_{\mathrm{inf}}$ e $R_0$ equivalente;
+  autômato com contorno fixo e periódico (média e faixa p05 a p95 dos surtos grandes, $L=101$, 200 rodadas) contra as EDOs;
+  linhas verticais nos limiares das EDOs (0,025) e do autômato (0,0746).
+  \fonte{resultados/figuras\_indice.md, linha 1; figuras/figura1\_ac\_x\_edo.pdf}}
+  \label{fig:1}
+\end{figure}
+
+\subsection*{Retratos da grade e curvas no tempo (Figura 2)}
+\begin{itemize}
+  \item Retrato perto do limiar: $p_{\mathrm{inf}}=0{,}075$, rodada 77 (fração atingida mediana dos surtos), $L=256$; 37.754 células atingidas (fração 0,5761), $D_K=1{,}8889$, pico de $I$ no passo 515, fim no passo 1057.
+        \fonte{resultados/figuras\_indice.md, tabela Rodadas refeitas}
+  \item Retrato com $p_{\mathrm{inf}}$ alto: $p_{\mathrm{inf}}=0{,}3$, rodada 21; 65.525 células (fração 0,9998), $D_K=2{,}0000$, pico no passo 145, fim no passo 230.
+        \fonte{resultados/figuras\_indice.md, tabela Rodadas refeitas}
+  \item Tempo até o pico (média dos surtos, fixo, $L=101$) contra as EDOs: 230 contra 25 passos em 0,075; 58 contra 5,4 em 0,3.
+        \fonte{resultados/etapa4\_resumo.csv, colunas ac\_t\_pico\_surtos\_media e edo\_t\_pico}
+  \item Curvas $I(t)$ e $R(t)$ do autômato (média só dos surtos grandes) contra as EDOs, nos mesmos $p_{\mathrm{inf}}$.
+        \fonte{resultados/etapa4\_series.npz; resultados/figuras\_indice.md, nota final}
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figura2_retratos_curvas.pdf}
+  \caption{Legenda em tópicos:
+  retratos da grade ($L=256$) no pico de $I$ e no fim, para $p_{\mathrm{inf}}=0{,}075$ e $0{,}3$, com o $D_K$ da mancha;
+  curvas $I(t)$ e $R(t)$ do autômato (média dos surtos grandes, $L=101$, contorno fixo) contra as EDOs.
+  Deixar claro na legenda que retratos e curvas vêm de grades de lados diferentes.
+  \fonte{resultados/figuras\_indice.md, linha 2; figuras/figura2\_retratos\_curvas.pdf}}
+  \label{fig:2}
+\end{figure}
+
+\subsection*{Validação da contagem de caixas e dimensão da mancha (Figura 3)}
+\begin{itemize}
+  \item Sierpinski (Regra 90, 512 passos, reposicionada como Pascal módulo 2): $D_K=1{,}584963$, erro $2{,}2\times10^{-16}$, $R^2=1$, caixas de 1 a 128.
+        \fonte{resultados/etapa5\_resumo.md, tabela de validação}
+  \item Segmento (horizontal e diagonal) $D_K=1{,}000000$ e quadrado cheio $D_K=2{,}000000$, em matriz $256\times256$.
+        \fonte{resultados/etapa5\_resumo.md, tabela de validação}
+  \item Mancha, $p_{\mathrm{inf}}=0{,}07$: $D_K=1{,}702\pm0{,}047$ (17 surtos em 100; fração atingida média 0,180).
+        \fonte{resultados/etapa5\_resumo.md, tabela Dimensão da mancha}
+  \item Mancha, $p_{\mathrm{inf}}=0{,}075$: $1{,}867\pm0{,}042$; $0{,}08$: $1{,}952\pm0{,}008$; $0{,}1$: $1{,}990\pm0{,}001$.
+        \fonte{resultados/etapa5\_resumo.md, tabela Dimensão da mancha}
+  \item Saturação: a partir de $p_{\mathrm{inf}}=0{,}15$, $D_K\geq 1{,}9986$ com fração atingida $\geq 0{,}991$; $D_K=2{,}000$ em $p_{\mathrm{inf}}\geq 0{,}3$.
+        \fonte{resultados/etapa5\_resumo.md, tabela Dimensão da mancha}
+  \item Outra semente (base 2027): $D_K=1{,}700\pm0{,}071$ em 0,07 e mesmos valores a partir de 0,15.
+        \fonte{resultados/etapa5\_semente2027\_resumo.md, tabela Dimensão da mancha}
+  \item Sem surtos grandes em $p_{\mathrm{inf}}=0{,}065$ com $L=256$; limiar com este $L$: 0,0746.
+        \fonte{resultados/etapa5\_resumo.md}
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figura3_dimensao.pdf}
+  \caption{Legenda em tópicos:
+  (a) $\log N(\varepsilon)$ contra $\log(1/\varepsilon)$ para Sierpinski, segmento e quadrado, com as inclinações;
+  (b) $D_K$ da mancha por $p_{\mathrm{inf}}$ ($L=256$, só surtos grandes, média e faixa p05 a p95, semente 2027 sobreposta), com a faixa de saturação a partir de 0,15 marcada.
+  \fonte{resultados/figuras\_indice.md, linha 3; figuras/figura3\_dimensao.pdf}}
+  \label{fig:3}
+\end{figure}
+
+% =====================================================================
+\section*{Discussão}
+\orcamento{0,75}{cerca de 400 palavras, sem subtítulos}{o que os resultados querem dizer, limitações e próximo passo}
+\naoantecipa{nada; é a última seção do texto principal antes de Métodos. Não trazer número novo que não esteja em Resultados.}
+
+Tópicos para o Leandro interpretar (aqui só o fato de partida e onde ele está; a interpretação é dele):
+\begin{itemize}
+  \item \textbf{Deslocamento do limiar.} De 0,025 nas EDOs para 0,0746 no autômato, cerca de 3 vezes em $R_0$ equivalente. Fato que pode ajudar: no limiar observado, $8T = 8\times 0{,}2872\approx 2{,}30$ (vizinhos contagiados numa vizinhança toda suscetível), maior que 1.
+        \fonte{resultados/etapa4\_parametros.json, limiares.fixo.transmissibilidade\_T e correspondencia.R0\_vizinhanca}
+  \item \textbf{Efeito de borda.} Maior perto do limiar e quase nulo longe dele; a probabilidade de surto é igual nos contornos porque as sementes são comuns e a borda só pesa depois que a mancha chega nela (critério de surto).
+        \fonte{resultados/etapa4\_resumo.md, tabela Contorno periódico menos fixo; resultados/etapa4\_parametros.json, correspondencia.surto\_grande}
+  \item \textbf{Saturação de $D_K$ em $p_{\mathrm{inf}}\geq 0{,}15$.} A mancha cobre 99\% ou mais da grade, então $D_K\approx 2$ reflete a grade quase toda atingida, e não só a forma da mancha.
+        \fonte{resultados/etapa5\_resumo.md, colunas fração atingida e D média}
+  \item \textbf{Faixa informativa de $D_K$.} Os valores de $D_K$ abaixo de 1,99 ficam entre 0,07 e 0,1, justamente onde há poucos surtos (17 em 100 em 0,07).
+        \fonte{resultados/etapa5\_resumo.md, tabela Dimensão da mancha}
+  \item \textbf{Limitações} (uma frase cada): grade finita ($L=101$ e $256$); uma infectada no centro; só vizinhança de Moore; $\beta=8\,p_{\mathrm{inf}}$ vale para $p_{\mathrm{inf}}$ pequeno; surto definido pela chegada à borda; reta de $D_K$ com 7 tamanhos de caixa (1 a 64); $D_K$ só nos surtos grandes.
+        \fonte{resultados/etapa4\_parametros.json; resultados/etapa5\_parametros.json, chave criterios}
+  \item \textbf{Próximo passo} (uma frase): por exemplo, grades maiores ou outra vizinhança. Escolha do Leandro.
+\end{itemize}
+
+% =====================================================================
+\section*{Métodos}
+\orcamento{1,0}{cerca de 500 palavras, com subtítulos}{como repetir tudo: modelos, parâmetros, medida e sementes}
+
+\subsection*{SIR em equações diferenciais}
+\begin{itemize}
+  \item Equações em proporções, $dS/dt=-\beta SI$, $dI/dt=\beta SI-\gamma I$, $dR/dt=\gamma I$; $R_0=\beta/\gamma$; tamanho final pela raiz de $1-R(\infty)-S(0)e^{-R_0R(\infty)}=0$; pico $I_{\max}$ quando $S=1/R_0$ \cite{keeling2008}.
+        \fonte{notas/fundamentos.md, seções 3.2 a 3.6} \aconferir{9} \aconferir{10} \aconferir{11} \aconferir{12}
+  \item Integração com \texttt{solve\_ivp} (DOP853, rtol $10^{-10}$, atol $10^{-14}$); tamanho final por \texttt{brentq}.
+        \fonte{src/sir\_edo.py}
+\end{itemize}
+
+\subsection*{Autômato celular SIR}
+\begin{itemize}
+  \item Grade $L\times L$, estados S, I, R, vizinhança de Moore, atualização síncrona; suscetível com $k$ vizinhos infectados se infecta com probabilidade $1-(1-p_{\mathrm{inf}})^k$; infectada se recupera com probabilidade $p_{\mathrm{rec}}$ a cada passo (tempo infectado geométrico, média $1/p_{\mathrm{rec}}$).
+        \fonte{notas/fundamentos.md, seção 1.2; src/ac\_sir.py} \aconferir{3} \aconferir{4}
+  \item Contorno fixo (fora da grade nunca infectado) e periódico; uma infectada no centro.
+        \fonte{resultados/etapa4\_parametros.json, chave parametros; src/ac\_sir.py}
+\end{itemize}
+
+\subsection*{Correspondência entre autômato e EDOs}
+\begin{itemize}
+  \item 1 passo do autômato = 1 unidade de tempo; $\beta=8\,p_{\mathrm{inf}}$ (8 vizinhos; $1-(1-p_{\mathrm{inf}})^k\approx k\,p_{\mathrm{inf}}$ com $p_{\mathrm{inf}}$ pequeno); $\gamma=p_{\mathrm{rec}}$; $R_0$ equivalente $=8\,p_{\mathrm{inf}}/p_{\mathrm{rec}}$.
+        \fonte{resultados/etapa4\_parametros.json, chave correspondencia}
+  \item Condição inicial igual nos dois modelos: $S(0)=(N-1)/N$, $I(0)=1/N$, $R(0)=0$, com $N=L^2$; limiar das EDOs em $p_{\mathrm{inf}}=p_{\mathrm{rec}}/(8S(0))$.
+        \fonte{resultados/etapa4\_parametros.json, chave correspondencia}
+  \item Transmissibilidade $T=p_{\mathrm{inf}}/[1-(1-p_{\mathrm{inf}})(1-p_{\mathrm{rec}})]$, usada só como eixo auxiliar.
+        \fonte{resultados/etapa4\_parametros.json, chave correspondencia}
+\end{itemize}
+
+\subsection*{Lote de simulações e limiar observado}
+\begin{itemize}
+  \item $L=101$, $p_{\mathrm{rec}}=0{,}2$, 200 rodadas por $p_{\mathrm{inf}}$, 21 valores de $p_{\mathrm{inf}}$ (0,01 a 0,5), até 5000 passos (nenhuma rodada chegou ao limite).
+        \fonte{resultados/etapa4\_parametros.json; resultados/etapa4\_resumo.md}
+  \item Surto grande: a mancha chega à borda; limiar observado: $p_{\mathrm{inf}}$ em que a fração de surtos grandes cruza $1/2$, por interpolação linear.
+        \fonte{resultados/etapa4\_parametros.json, chave correspondencia}
+\end{itemize}
+
+\subsection*{Contagem de caixas e validação}
+\begin{itemize}
+  \item Caixas de lado $\varepsilon$ em potências de 2, de 1 a $L/4$, a partir do canto $(0,0)$; $D_K$ pela inclinação de $\log N(\varepsilon)$ contra $\log(1/\varepsilon)$ por mínimos quadrados \cite{schiff2008}.
+        \fonte{resultados/etapa5\_parametros.json, chave criterios; src/dimensao.py} \aconferir{7}
+  \item Mancha: células I ou R na grade final; só surtos grandes; $L=256$ (potência de 2, sem caixas parciais), 100 rodadas, 12 valores de $p_{\mathrm{inf}}$, contorno fixo.
+        \fonte{resultados/etapa5\_parametros.json}
+  \item Por que $L=256$: com $L=101$ o quadrado cheio mede $1{,}935$ e o segmento $0{,}967$ (caixas parciais).
+        \fonte{resultados/etapa5\_resumo.md, tabela de validação, linhas L101}
+  \item Sierpinski pela Regra 90 por 512 passos, reposicionada como triângulo de Pascal módulo 2; sem reposicionar e com $\varepsilon=1$ a medida dá $1{,}5016$.
+        \fonte{resultados/etapa5\_resumo.md, tabela de validação; src/dimensao.py} \aconferir{8}
+\end{itemize}
+
+\subsection*{Sementes e reprodutibilidade}
+\begin{itemize}
+  \item Semente por rodada: \texttt{numpy.random.default\_rng([2026, r])}, a mesma para todos os $p_{\mathrm{inf}}$ e os dois contornos; conferência com semente base 2027.
+        \fonte{resultados/etapa4\_resumo.md e resultados/etapa5\_parametros.json; resultados/etapa5\_semente2027\_resumo.md}
+  \item Versões: Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2.
+        \fonte{resultados/etapa4\_parametros.json, chave versoes; requirements.txt}
+  \item Comandos, na ordem: \texttt{python src/comparacao\_lote.py}, \texttt{python src/dimensao\_mancha.py} e \texttt{python src/gerar\_figuras.py}; figuras conferidas por SHA-256.
+        \fonte{resultados/figuras\_indice.md}
+  \item 172 testes automatizados das regras do modelo e da medida.
+        \fonte{testes/}
+\end{itemize}
+
+% =====================================================================
+% PARTE FINAL: declarações e referências (0,75 página no total)
+% =====================================================================
+\section*{Disponibilidade de dados e código}
+\orcamento{0,75 (junto com as Referências e as declarações)}{poucas linhas por item}{onde está o código, os dados e os prompts}
+\begin{itemize}
+  \item Código, dados de \texttt{resultados/} e figuras no repositório \cite{repositorio}.
+  \item Prompts de IA usados no trabalho, como pede a disciplina \cite{prompts}.
+        \fonte{PLANO.md, seção 1; prompts/PROMPTS.md}
+\end{itemize}
+
+\section*{Declaração de uso de IA}
+\begin{itemize}
+  \item A escrever na Etapa 9 (PLANO.md, seção 3).
+\end{itemize}
+
+\section*{Contribuição do autor e conflito de interesses}
+\begin{itemize}
+  \item Uma linha cada (a revista pede as duas declarações).
+\end{itemize}
+
+\noindent{\small\textcolor{red}{Aviso: as entradas de Schiff e de Keeling e Rohani estão conferidas (autor, ano, editora, ISBN), mas as páginas citadas no texto dependem dos 12 itens a conferir.}
+\fonte{notas/fundamentos.md, seções 4 e 5; artigo/referencias.bib}}
+
+\bibliographystyle{unsrt}
+\bibliography{referencias}
+
+\end{document}

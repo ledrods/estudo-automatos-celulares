@@ -166,3 +166,35 @@ O que foi feito: merge (fast-forward) de `etapa-4-ac-x-edo` na `main` e branch `
 > Não avance para a Etapa 7 (esqueleto do artigo) ainda e não escreva texto do artigo. Ao terminar, me mostre quais figuras foram geradas, o que cada uma mostra e o comando para refazê-las.
 
 O que foi feito: merge (fast-forward) de `etapa-5-dimensao` na `main` e branch `etapa-6-figuras` aberto a partir dela; `src/gerar_figuras.py`, que lê só os dados salvos das Etapas 4 e 5 e grava três figuras em `figuras/` (PNG 300 dpi e PDF vetorial): autômato x equações por p_inf e R0 com limiares e efeito de borda, retratos da grade e curvas I(t) e R(t), e validação da contagem de caixas com D_K da mancha por p_inf; a única simulação é refazer duas rodadas da Etapa 5 com a mesma semente para os retratos, conferidas contra o CSV; índice das figuras em `resultados/figuras_indice.md`; `testes/test_gerar_figuras.py` (6 testes); os 172 testes do projeto passando.
+
+## Prompt 10 (17/12/2026)
+
+> Etapa 7 do PLANO.md.
+>
+> A Etapa 6 está validada (as 3 figuras, os 172 testes e o src/gerar_figuras.py ficaram ótimos; pode seguir sem criar o reproduzir.py agora, deixamos a consolidação final para a Etapa 9 se precisar). Pode fazer o merge da etapa-6-figuras na main e abrir o branch da Etapa 7 a partir dela.
+>
+> Agora vamos montar o esqueleto do artigo em artigo/ no formato Scientific Reports, apenas em tópicos (sem redigir os parágrafos finais, porque a redação é minha na Etapa 8):
+>
+> Título definido: Limiar epidêmico e dimensão por contagem de caixas em um autômato celular SIR comparado ao modelo clássico em EDOs
+>
+> Orçamento de páginas e palavras (máx. 6 páginas, ~2.200 palavras):
+>
+> Resumo: 0,5 pág. (até 200 palavras)
+>
+> Introdução: 0,75 pág. (sem antecipar resultados)
+>
+> Resultados: 2,25 pág. (relatar os números e apontar as Figuras 1, 2 e 3, sem interpretar além do dado)
+>
+> Discussão: 0,75 pág. (interpretar o deslocamento do limiar, o efeito de borda, a saturação de D_K em p_inf ≥ 0,15 e as limitações)
+>
+> Métodos: 1,0 pág. (EDOs, autômato SIR, conversão β = 8·p_inf / γ = p_rec, contagem de caixas e validação no Sierpinski, sementes e reprodutibilidade)
+>
+> Referências: 0,75 pág. (Schiff, Keeling & Rohani, mais os links obrigatórios de repositório/prompts)
+>
+> Para cada tópico do esqueleto, aponte exatamente de qual arquivo em resultados/, figuras/ ou notas/ vem o número ou a referência (mantendo o aviso dos 12 itens de página ainda a conferir no PDF).
+>
+> Registre este prompt literalmente em prompts/PROMPTS.md.
+>
+> Não redija o texto corrido do artigo ainda (Etapa 8). Ao terminar, me mostre o resumo do esqueleto e o orçamento por seção para eu validar.
+
+O que foi feito: merge (fast-forward) de `etapa-6-figuras` na `main` e branch `etapa-7-esqueleto` aberto a partir dela; `artigo/artigo.tex` com o esqueleto em tópicos na ordem da *Scientific Reports* (título definido, resumo, Introdução, Resultados com um bloco por figura, Discussão, Métodos, disponibilidade de dados, declarações e Referências), cada seção com orçamento de páginas e palavras, o que fecha e o que não antecipa, cada número com o arquivo de origem e o aviso dos 12 itens de página a conferir; `artigo/referencias.bib` com Schiff, Keeling e Rohani, repositório e registro de prompts; `artigo/README.md` com o orçamento e o comando para compilar; sem texto corrido do artigo.
