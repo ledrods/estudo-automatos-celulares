@@ -69,7 +69,7 @@ Já feito em 17/12: `PLANO.md`, `CLAUDE.md` e `prompts/PROMPTS.md`.
 
 | | |
 |---|---|
-| O que é | Grade L × L, cada célula S, I ou R, vizinhança de Moore (8 vizinhos). Uma suscetível com k vizinhos infectados se infecta com probabilidade 1 − (1 − p)^k. Uma infectada vira recuperada depois de τ passos. Começa com uma infectada no centro. Em `src/ac_sir.py` |
+| O que é | Grade L × L, cada célula S, I ou R, vizinhança de Moore (8 vizinhos). Uma suscetível com k vizinhos infectados se infecta com probabilidade 1 − (1 − p)^k. Uma infectada vira recuperada com probabilidade p_rec a cada passo, então fica infectada em média 1/p_rec passos (o paralelo de γ no SIR de equações, em que o período infeccioso médio é 1/γ). Começa com uma infectada no centro. Em `src/ac_sir.py` |
 | Para quê | É o modelo central do trabalho |
 | Sai | Retratos da grade em alguns passos, curvas S, I e R do autômato e, se ajudar, uma animação |
 | Pronto quando | Os testes passam: o total de células se mantém; com p = 0 nada se espalha; com p = 1 a frente avança uma célula por passo e forma um quadrado; a mesma semente dá o mesmo resultado |

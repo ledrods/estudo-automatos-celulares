@@ -31,10 +31,12 @@ Um autômato celular tem quatro partes:
 | Grade | Conjunto regular de células, aqui uma grade quadrada L × L | Grade L × L |
 | Estados | Conjunto finito de valores que cada célula pode ter | {S, I, R} |
 | Vizinhança | Conjunto de células cujo estado entra na atualização de uma célula | Moore (8 vizinhos) |
-| Regra de transição | Função local que dá o novo estado de cada célula a partir do estado dela e dos vizinhos; todas as células se atualizam juntas, a cada passo de tempo | Infecção com probabilidade 1 − (1 − p)^k; recuperação após τ passos |
+| Regra de transição | Função local que dá o novo estado de cada célula a partir do estado dela e dos vizinhos; todas as células se atualizam juntas, a cada passo de tempo | Infecção com probabilidade 1 − (1 − p)^k; recuperação com probabilidade p_rec a cada passo |
 
 Em notação: se $s_t(x)$ é o estado da célula $x$ no passo $t$ e $N(x)$ é sua vizinhança, a regra é
 $$s_{t+1}(x) = \varphi\big(s_t(x),\ \{s_t(y) : y \in N(x)\}\big).$$
+
+A recuperação no autômato é sorteada a cada passo com probabilidade p_rec. Então o número de passos que uma célula fica infectada segue uma distribuição geométrica, P(D = d) = (1 − p_rec)^(d − 1) p_rec para d = 1, 2, ..., com média 1/p_rec passos. É o paralelo de γ no SIR de equações (seção 3.3): lá a recuperação acontece à taxa γ e o período infeccioso médio é 1/γ. Por isso a comparação da Etapa 4 usa γ = p_rec, com um passo do autômato como unidade de tempo.
 
 A regra do nosso autômato é probabilística (usa sorteio), o que é uma variante do autômato determinístico da definição clássica. A fonte dessa variante no livro fica a conferir.
 
