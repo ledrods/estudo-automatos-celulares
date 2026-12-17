@@ -9,7 +9,7 @@ O plano é por etapas, sem datas. Cada etapa tem um objetivo, um motivo, o que s
 
 | Item | Exigência |
 |---|---|
-| Prazo | 28/12/2026 (segunda), 23:59 |
+| Prazo | 28/12/2026 (segunda), 23:59:59. Prazo oficial pelo e-mail do professor Jones; a data de 22/07/2026 na planilha é antiga |
 | Formato | Artigo no modelo da *Scientific Reports* (ou *Science*), de 2 a 6 páginas |
 | Entrega | Link deste repositório na planilha do professor, com os prompts de IA usados |
 | Linguagem | Python para o código, português do Brasil para o artigo |
