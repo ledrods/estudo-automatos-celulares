@@ -236,3 +236,29 @@ O que foi feito: merge (fast-forward) de `etapa-6-figuras` na `main` e branch `e
 > Ao terminar, compile o PDF, confira se ficou em no máximo 6 páginas e me diga a contagem de palavras por seção e o que ainda ficou pendente pra Etapa 9.
 
 O que foi feito: merge (fast-forward) de `etapa-7-esqueleto` na `main` e branch `etapa-8-redacao` aberto a partir dela; `artigo/artigo.tex` em texto corrido seguindo a linha de raciocínio do prompt (resumo, Introdução, Resultados em três blocos com as Figuras 1, 2 e 3, Discussão sem subtítulos, Métodos com subtítulos, disponibilidade de dados, espaço da declaração de IA, contribuição do autor e conflito de interesses), só com números de `resultados/` e do esqueleto; caixas de aviso e marcas [fonte: ...] fora do PDF, com a origem de cada número e os 12 itens de página a conferir mantidos como comentários no `.tex`; `artigo/unsrt-pt.bst` (unsrt com "e" no lugar de "and"); `artigo/README.md` atualizado; PDF compilado com 6 páginas, mantendo a classe article.
+
+## Prompt 12 (17/12/2026)
+
+> Etapa 9 do PLANO.md (fechamento e entrega).
+>
+> A Etapa 8 está validada: o PDF ficou muito bom, fechou certinho em 6 páginas e os números estão batendo. Pode fazer o merge da etapa-8-redacao na main e abrir o branch da Etapa 9 (ou fechar direto na etapa-9-fechamento para eu dar o ok final).
+>
+> Vamos resolver os itens finais de fechamento:
+>
+> Declaração de uso de IA em artigo/artigo.tex: escreva de forma clara e transparente que o uso de IA (Claude) apoiou a organização do repositório, a implementação dos scripts e testes, a geração das figuras e a redação inicial do texto a partir da linha de raciocínio e das decisões definidas por mim, com revisão e validação humana de código, resultados e texto, apontando o registro completo em prompts/PROMPTS.md.
+>
+> Metadados finais do artigo: substitua [e-mail de contato] por leandro5bomb@gmail.com e [data da entrega] nas referências pela data de hoje (17 de dezembro de 2026). Mantenha as linhas de contribuição do autor e conflito de interesses como estão.
+>
+> Comando da semente 2027 em Métodos: rode rapidamente python src/dimensao_mancha.py --help (ou confira as flags exatas no código) só para garantir que o comando escrito no texto está 100% correto.
+>
+> 12 itens de página (% PÁGINA A CONFERIR): como eu ainda vou conferir no PDF dos livros antes de subir a versão final (se precisar ajustar algum número de página), liste esses 12 itens em um bloco curto no seu retorno para ficar fácil de checar depois.
+>
+> Atualização do README.md na raiz: deixe um README limpo e completo explicando o que é o trabalho, o título final, a estrutura de pastas, como rodar os testes e refazer as figuras/resultados, e o link direto para o PDF do artigo e para prompts/PROMPTS.md.
+>
+> Recompilação e conferência final: recompile artigo/artigo.tex e confirme que continua com no máximo 6 páginas, sem nenhum placeholder [...] sobrando no PDF.
+>
+> Registre este prompt literalmente em prompts/PROMPTS.md.
+>
+> Ao terminar, me mostre o resumo do que foi atualizado, confirme o número de páginas do PDF final e me passe o texto pronto (título, link do GitHub, link do PDF e observação se houver) para eu colar na planilha da disciplina.
+
+O que foi feito: merge (fast-forward) de `etapa-8-redacao` na `main` e branch `etapa-9-fechamento` aberto a partir dela; declaração de uso de IA escrita em `artigo/artigo.tex`, apontando para este registro; e-mail de contato no cabeçalho e data de acesso (17 de dezembro de 2026) nas duas referências do repositório em `artigo/referencias.bib`; contribuição do autor e conflito de interesses mantidos; comando da semente 2027 em Métodos conferido com `python src/dimensao_mancha.py --help` (flags `--semente-base` e `--prefixo` corretas); os 12 itens de página seguem como comentários `% PÁGINA A CONFERIR` no `.tex`, para o Leandro conferir no PDF dos livros; `README.md` da raiz reescrito (trabalho, título, pastas, testes, como refazer resultados e figuras, links para o PDF e para este registro); `artigo/README.md` atualizado; PDF recompilado e versionado em `artigo/artigo.pdf`, com 6 páginas e sem placeholders; 172 testes passando.
